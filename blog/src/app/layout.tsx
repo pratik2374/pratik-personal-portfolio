@@ -174,12 +174,14 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-[#0f0f0f] text-gray-900 dark:text-gray-100 transition-colors duration-200 min-h-screen flex flex-col font-sans selection:bg-orange-500 selection:text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-[#0f0f0f] text-gray-900 dark:text-gray-100 min-h-screen flex flex-col font-sans selection:bg-orange-500 selection:text-white`}
       >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
+          // OS-level theme changes switch instantly instead of fading hundreds of elements.
+          disableTransitionOnChange
         >
           <a
             href="#main-content"

@@ -128,9 +128,26 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
     if (containerRef.current) visibility.observe(containerRef.current)
 
     // Re-render only when light/dark actually flips, not on every class change on <html>.
-    const themeObserver = new MutationObserver(() => {
-      if (renderedDark !== null) renderIfNeeded()
-    })
+    // Re-render after a theme flip, but only once the switch animation is over and the
+    // browser is idle: re-rendering several diagrams costs ~70 ms of main thread each,
+    // which would otherwise drop frames from the circular theme reveal.
+    let pending: number | undefined
+    const scheduleThemeRender = () => {
+      if (renderedDark === null || pending !== undefined) return
+      const run = () => {
+        pending = undefined
+        if (document.documentElement.classList.contains("theme-transition")) {
+          scheduleThemeRender()
+          return
+        }
+        renderIfNeeded()
+      }
+      pending = window.setTimeout(() => {
+        if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 1000 })
+        else run()
+      }, 150)
+    }
+    const themeObserver = new MutationObserver(scheduleThemeRender)
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
@@ -140,6 +157,7 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
       isMounted = false
       visibility.disconnect()
       themeObserver.disconnect()
+      if (pending !== undefined) clearTimeout(pending)
     }
   }, [chart])
 

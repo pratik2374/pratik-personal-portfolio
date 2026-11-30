@@ -29,7 +29,7 @@ import { AuthorBox } from "@/components/AuthorBox"
 import { getProfile, PERSON_ID } from "@/lib/profile"
 import { stegaClean } from "@sanity/client/stega"
 
-export const revalidate = 3600 // Fallback; publishing in Sanity revalidates immediately via /api/revalidate
+export const revalidate = 60 // Fallback refresh; publishing triggers /api/revalidate instantly once the webhook is set up
 
 type PageProps = { params: Promise<{ slug: string }> }
 

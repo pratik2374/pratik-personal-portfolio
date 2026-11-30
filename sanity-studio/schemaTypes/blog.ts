@@ -1,3 +1,4 @@
+import {BlockWithActions} from '../components/BlockWithActions'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 // Languages offered in code blocks. `value` is what the blog uses for highlighting;
@@ -95,6 +96,7 @@ export const blog = defineType({
         defineArrayMember({
           type: 'image',
           options: {hotspot: true},
+          components: {block: BlockWithActions},
           fields: [
             defineField({
               name: 'alt',
@@ -113,6 +115,7 @@ export const blog = defineType({
         }),
         defineArrayMember({
           type: 'code',
+          components: {block: BlockWithActions},
           options: {
             language: 'typescript',
             languageAlternatives: CODE_LANGUAGES,

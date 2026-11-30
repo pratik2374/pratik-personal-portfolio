@@ -49,7 +49,9 @@ export async function sanityFetch<T>(query: string, params: QueryParams = {}): P
   return client.fetch<T>(query, params, {
     perspective: 'published',
     stega: false,
-    next: { tags: [SANITY_CACHE_TAG], revalidate: 3600 },
+    // 60 s fallback so edits appear within a minute even if the publish webhook isn't set up.
+    // Cheap: a page is only refetched when someone visits it after the minute has passed.
+    next: { tags: [SANITY_CACHE_TAG], revalidate: 60 },
   })
 }
 

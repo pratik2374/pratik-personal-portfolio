@@ -5,7 +5,7 @@ import { PERSON_ID } from "@/lib/profile"
 import { stegaClean } from "@sanity/client/stega"
 import { Metadata } from "next"
 
-export const revalidate = 3600 // Revalidate cache every hour
+export const revalidate = 60 // Fallback refresh; publishing triggers /api/revalidate instantly once the webhook is set up
 
 export const metadata: Metadata = {
   title: "Pratik Gond | Engineering, AI & Architecture Journal",

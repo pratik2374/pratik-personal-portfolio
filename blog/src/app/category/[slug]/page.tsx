@@ -19,7 +19,7 @@ import { PERSON_ID } from "@/lib/profile"
 import { stegaClean } from "@sanity/client/stega"
 import { SanityImage } from "@/components/SanityImage"
 
-export const revalidate = 3600
+export const revalidate = 60 // Fallback refresh; publishing triggers /api/revalidate instantly once the webhook is set up
 
 type PageProps = { params: Promise<{ slug: string }> }
 

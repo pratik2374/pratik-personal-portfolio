@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { sanityFetch, PUBLISHED } from "@/lib/sanity"
 
-export const revalidate = 3600
+export const revalidate = 300
 
 export interface SearchIndex {
   posts: {
